@@ -1,0 +1,15 @@
+{
+  "reuters": {"tier": 3, "reliability": 0.95, "bias": "center"},
+  "bbc": {"tier": 3, "reliability": 0.92, "bias": "center-left"},
+  "aljazeera": {"tier": 3, "reliability": 0.85, "bias": "center"},
+  "nytimes": {"tier": 3, "reliability": 0.90, "bias": "center-left"},
+  "guardian": {"tier": 3, "reliability": 0.88, "bias": "center-left"},
+  "ap": {"tier": 3, "reliability": 0.95, "bias": "center"},
+  "afp": {"tier": 3, "reliability": 0.93, "bias": "center"},
+  "gdelt_events": {"tier": 2, "reliability": 0.75, "bias": "aggregator"},
+  "gdelt_gkg": {"tier": 2, "reliability": 0.70, "bias": "aggregator"},
+  "reddit": {"tier": 1, "reliability": 0.30, "bias": "variable"},
+  "telegram": {"tier": 1, "reliability": 0.25, "bias": "variable"},
+  "twitter": {"tier": 1, "reliability": 0.35, "bias": "variable"},
+  "fallback": {"tier": 2, "reliability": 0.80, "bias": "historical"}
+}

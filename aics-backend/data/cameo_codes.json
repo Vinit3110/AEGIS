@@ -1,0 +1,8 @@
+{
+  "14": {"type": "political", "label": "Protest", "description": "Engage in political dissent, not necessarily violent"},
+  "15": {"type": "political", "label": "Exhibit force posture", "description": "Demonstrate military or police force"},
+  "17": {"type": "political", "label": "Coerce", "description": "Impose coercive measures including embargoes, sanctions"},
+  "18": {"type": "military", "label": "Assault", "description": "Use conventional military force"},
+  "19": {"type": "military", "label": "Fight", "description": "Engage in armed hostilities"},
+  "20": {"type": "military", "label": "Mass violence", "description": "Use unconventional violence including mass killings"}
+}

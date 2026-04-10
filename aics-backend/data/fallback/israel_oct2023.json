@@ -1,0 +1,92 @@
+[
+  {
+    "text": "Hamas launches unprecedented multi-front attack on southern Israel with rockets and ground infiltration from Gaza",
+    "url": "https://example.com/hamas-attack-oct2023-1",
+    "source": "reuters",
+    "tier": 3,
+    "timestamp": "2023-10-07T06:30:00",
+    "urgency_score": 1.0,
+    "is_early_signal": true
+  },
+  {
+    "text": "Israel declares state of war after massive infiltration of gunmen from Gaza breaches border fence at multiple points",
+    "url": "https://example.com/israel-war-oct2023-2",
+    "source": "bbc",
+    "tier": 3,
+    "timestamp": "2023-10-07T08:00:00",
+    "urgency_score": 0.98,
+    "is_early_signal": true
+  },
+  {
+    "text": "Over 2000 rockets fired into Israel from Gaza, Iron Dome intercepting but overwhelmed in some sectors",
+    "url": "https://example.com/rockets-oct2023-3",
+    "source": "aljazeera",
+    "tier": 3,
+    "timestamp": "2023-10-07T09:30:00",
+    "urgency_score": 0.95,
+    "is_early_signal": true
+  },
+  {
+    "text": "Reports of hostage-taking at Kibbutz Be'eri and Re'im music festival site near Gaza border",
+    "url": "https://example.com/hostages-oct2023-4",
+    "source": "nytimes",
+    "tier": 3,
+    "timestamp": "2023-10-07T11:00:00",
+    "urgency_score": 0.92,
+    "is_early_signal": false
+  },
+  {
+    "text": "IDF begins massive mobilization of 300,000 reservists, closes roads around Gaza envelope",
+    "url": "https://example.com/idf-mobilization-oct2023-5",
+    "source": "reuters",
+    "tier": 3,
+    "timestamp": "2023-10-07T14:00:00",
+    "urgency_score": 0.90,
+    "is_early_signal": true
+  },
+  {
+    "text": "Hezbollah fires rockets from southern Lebanon toward northern Israel, raising fears of second front",
+    "url": "https://example.com/hezbollah-oct2023-6",
+    "source": "bbc",
+    "tier": 3,
+    "timestamp": "2023-10-08T06:00:00",
+    "urgency_score": 0.88,
+    "is_early_signal": true
+  },
+  {
+    "text": "US deploys carrier strike group to eastern Mediterranean in show of support for Israel",
+    "url": "https://example.com/us-carrier-oct2023-7",
+    "source": "reuters",
+    "tier": 3,
+    "timestamp": "2023-10-09T10:00:00",
+    "urgency_score": 0.80,
+    "is_early_signal": false
+  },
+  {
+    "text": "Israel imposes complete siege on Gaza, cutting electricity, fuel, water, and food supplies",
+    "url": "https://example.com/gaza-siege-oct2023-8",
+    "source": "aljazeera",
+    "tier": 3,
+    "timestamp": "2023-10-09T15:00:00",
+    "urgency_score": 0.85,
+    "is_early_signal": false
+  },
+  {
+    "text": "Intense Israeli airstrikes flatten residential blocks in Gaza City, humanitarian crisis escalating",
+    "url": "https://example.com/gaza-airstrikes-oct2023-9",
+    "source": "guardian",
+    "tier": 3,
+    "timestamp": "2023-10-10T08:00:00",
+    "urgency_score": 0.90,
+    "is_early_signal": false
+  },
+  {
+    "text": "Iran warns of consequences if Israel launches ground invasion of Gaza, regional escalation fears grow",
+    "url": "https://example.com/iran-warning-oct2023-10",
+    "source": "reuters",
+    "tier": 3,
+    "timestamp": "2023-10-11T12:00:00",
+    "urgency_score": 0.82,
+    "is_early_signal": true
+  }
+]

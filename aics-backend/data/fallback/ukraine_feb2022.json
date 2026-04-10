@@ -1,0 +1,110 @@
+[
+  {
+    "text": "Russian forces amassing near Ukrainian border, satellite imagery confirms large-scale troop movements in Belgorod region",
+    "url": "https://example.com/ukraine-border-troops-feb2022-1",
+    "source": "reuters",
+    "tier": 3,
+    "timestamp": "2022-02-20T08:00:00",
+    "urgency_score": 0.9,
+    "is_early_signal": true
+  },
+  {
+    "text": "Ukraine declares state of emergency as diplomatic talks collapse between Kyiv and Moscow",
+    "url": "https://example.com/ukraine-emergency-feb2022-2",
+    "source": "bbc",
+    "tier": 3,
+    "timestamp": "2022-02-21T10:30:00",
+    "urgency_score": 0.85,
+    "is_early_signal": true
+  },
+  {
+    "text": "Multiple explosions reported in Donetsk and Luhansk regions, shelling intensifies along contact line",
+    "url": "https://example.com/ukraine-shelling-feb2022-3",
+    "source": "aljazeera",
+    "tier": 3,
+    "timestamp": "2022-02-21T14:00:00",
+    "urgency_score": 0.88,
+    "is_early_signal": true
+  },
+  {
+    "text": "NATO allies place forces on standby and send additional ships and fighter jets to eastern Europe",
+    "url": "https://example.com/nato-standby-feb2022-4",
+    "source": "reuters",
+    "tier": 3,
+    "timestamp": "2022-02-22T06:00:00",
+    "urgency_score": 0.8,
+    "is_early_signal": true
+  },
+  {
+    "text": "Russia recognizes independence of Donetsk and Luhansk, orders troops into separatist regions",
+    "url": "https://example.com/russia-recognition-feb2022-5",
+    "source": "bbc",
+    "tier": 3,
+    "timestamp": "2022-02-22T18:00:00",
+    "urgency_score": 0.95,
+    "is_early_signal": true
+  },
+  {
+    "text": "EU and US announce sweeping sanctions package targeting Russian banks and oligarchs",
+    "url": "https://example.com/sanctions-feb2022-6",
+    "source": "nytimes",
+    "tier": 3,
+    "timestamp": "2022-02-23T09:00:00",
+    "urgency_score": 0.75,
+    "is_early_signal": false
+  },
+  {
+    "text": "Massive cyberattack hits Ukrainian government websites and banking systems",
+    "url": "https://example.com/ukraine-cyber-feb2022-7",
+    "source": "guardian",
+    "tier": 3,
+    "timestamp": "2022-02-23T12:00:00",
+    "urgency_score": 0.82,
+    "is_early_signal": true
+  },
+  {
+    "text": "Russian military launches full-scale invasion of Ukraine with missile strikes on Kyiv, Kharkiv, and Odessa",
+    "url": "https://example.com/russia-invasion-feb2022-8",
+    "source": "reuters",
+    "tier": 3,
+    "timestamp": "2022-02-24T05:00:00",
+    "urgency_score": 1.0,
+    "is_early_signal": true
+  },
+  {
+    "text": "Ukrainian President Zelensky declares martial law and general mobilization of armed forces",
+    "url": "https://example.com/ukraine-martial-law-feb2022-9",
+    "source": "bbc",
+    "tier": 3,
+    "timestamp": "2022-02-24T07:30:00",
+    "urgency_score": 0.92,
+    "is_early_signal": true
+  },
+  {
+    "text": "Civilian casualties reported in Kharkiv as Russian artillery hits residential areas, thousands flee toward western Ukraine",
+    "url": "https://example.com/kharkiv-casualties-feb2022-10",
+    "source": "aljazeera",
+    "tier": 3,
+    "timestamp": "2022-02-24T14:00:00",
+    "urgency_score": 0.88,
+    "is_early_signal": false
+  },
+  {
+    "text": "Social media posts show Russian armored columns advancing toward Kyiv from Belarus border",
+    "url": "https://example.com/reddit-kyiv-advance-feb2022-11",
+    "source": "reddit",
+    "tier": 1,
+    "timestamp": "2022-02-24T16:00:00",
+    "urgency_score": 0.6,
+    "is_early_signal": false
+  },
+  {
+    "text": "Ukraine reports shooting down Russian aircraft over Kyiv, air defense systems engaged",
+    "url": "https://example.com/ukraine-air-defense-feb2022-12",
+    "source": "reuters",
+    "tier": 3,
+    "timestamp": "2022-02-25T03:00:00",
+    "urgency_score": 0.85,
+    "is_early_signal": true
+  }
+]
