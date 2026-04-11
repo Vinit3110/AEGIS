@@ -12,6 +12,7 @@ from typing import Optional
 
 _global_subscribers: list[asyncio.Queue] = []
 _session_subscribers: dict[str, list[asyncio.Queue]] = {}
+_session_last_event: dict[str, dict] = {}
 
 
 async def broadcast(event_type: str, data: dict, session_id: Optional[str] = None):
@@ -27,6 +28,7 @@ async def broadcast(event_type: str, data: dict, session_id: Optional[str] = Non
     
     targets = []
     if session_id:
+        _session_last_event[session_id] = payload
         targets = _session_subscribers.get(session_id, [])
     else:
         # If it's a global event, we broadcast to global ones,
@@ -60,6 +62,9 @@ async def stream_generator(request: Request, session_id: Optional[str] = None):
         if session_id not in _session_subscribers:
             _session_subscribers[session_id] = []
         _session_subscribers[session_id].append(q)
+        
+        if session_id in _session_last_event:
+            q.put_nowait(_session_last_event[session_id])
     else:
         _global_subscribers.append(q)
         
@@ -69,10 +74,10 @@ async def stream_generator(request: Request, session_id: Optional[str] = None):
                 break
             try:
                 payload = await asyncio.wait_for(q.get(), timeout=30)
-                yield payload
+                yield f"event: {payload['event']}\ndata: {payload['data']}\n\n"
             except asyncio.TimeoutError:
                 # Keepalive ping
-                yield {"event": "ping", "data": "ping"}
+                yield "event: ping\ndata: ping\n\n"
     finally:
         if session_id and session_id in _session_subscribers:
             if q in _session_subscribers[session_id]:

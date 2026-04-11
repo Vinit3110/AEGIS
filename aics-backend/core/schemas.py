@@ -47,11 +47,21 @@ class Event(BaseModel):
     source_urls: list[str] = []
 
 
+class PredictionUpdate(BaseModel):
+    previous_confidence: float
+    new_confidence: float
+    change_reason: str
+
 class EscalationScenario(BaseModel):
     """A single predicted escalation scenario."""
     description: str
     probability: float
     timeframe: str                              # "1h", "6h", "24h"
+    reasoning: str = ""                         # causal reasoning for why this will happen
+    linked_theme: str = ""                      # which theme/event this prediction stems from
+    priority: Literal["low", "medium", "high"] = "medium"
+    priority_justification: str = ""
+    prediction_update: Optional[PredictionUpdate] = None
 
 
 class GovernanceResult(BaseModel):
@@ -82,6 +92,10 @@ class Brief(BaseModel):
     flagged_claims: list[str]
     sources: list[str]
     phase: Literal[1, 2, 3]                     # which phase generated this
+    themes: list[dict] = []                     # [{name, analysis, event_refs}]
+    key_insights: list[str] = []                # grounded intelligence insights
+    uncertainty_level: Literal["low", "medium", "high"] = "low"
+    system_confidence: float = 0.65
 
 
 class StructuredBlock(BaseModel):

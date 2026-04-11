@@ -47,6 +47,9 @@ aics-backend/storage/chroma/
 *.zip
 *.tar.gz
 
+# Telegram session files (Telethon auth state)
+*.session
+
 # Logs
 *.log
 logs/

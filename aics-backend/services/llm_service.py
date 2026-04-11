@@ -64,7 +64,7 @@ class LLMService:
         try:
             if not database._db_conn:
                 return None
-            async with database._db_conn.execute("SELECT prompt_embedding, response FROM llm_semantic_cache ORDER BY id DESC LIMIT 1000") as cursor:
+            async with database._db_conn.execute("SELECT prompt_embedding, response FROM llm_semantic_cache ORDER BY id DESC LIMIT 500") as cursor:
                 rows = await cursor.fetchall()
                 
                 for row in rows:
@@ -89,6 +89,10 @@ class LLMService:
             await database._db_conn.execute(
                 "INSERT INTO llm_semantic_cache (prompt_embedding, response, created_at) VALUES (?,?,?)",
                 (emb_bytes, response, datetime.utcnow().isoformat())
+            )
+            # Prune cache to 500 rows max — keep only the most recent entries
+            await database._db_conn.execute(
+                "DELETE FROM llm_semantic_cache WHERE id NOT IN (SELECT id FROM llm_semantic_cache ORDER BY id DESC LIMIT 500)"
             )
             await database._db_conn.commit()
         except Exception:

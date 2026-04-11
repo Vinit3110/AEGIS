@@ -35,7 +35,7 @@ from core.schemas import (
 )
 from core.database import (
     store_analyzed_signal, store_event, store_brief, 
-    store_versioned_brief, store_suggestion
+    store_versioned_brief, store_suggestion, get_latest_brief
 )
 from core.session import get_session, update_session
 from api.sse import broadcast
@@ -65,10 +65,17 @@ class OrchestratorState(TypedDict):
 
 
 def build_structured_output(brief: Brief, phase: int) -> StructuredOutput:
+    # Build insights from themes + key_insights instead of raw event summaries
+    insights_data = {
+        "themes": brief.themes,
+        "key_insights": brief.key_insights,
+        "top_events": [e.summary for e in brief.top_events],
+    }
+
     return StructuredOutput(
         summary=StructuredBlock(content=brief.situation_summary, confidence=1.0 if phase > 1 else 0.5, phase=phase),
         insights=StructuredBlock(
-            content={"top_events": [e.summary for e in brief.top_events]},
+            content=insights_data,
             confidence=brief.top_events[0].avg_confidence if brief.top_events else 0.5,
             phase=phase
         ),
@@ -98,13 +105,21 @@ async def generate_and_store_versioned_brief(
     
     improvements = []
     if phase == 2:
-        improvements.append("Added detailed predictions and scenarios via Strategist")
-        improvements.append("Refined threat level assessment")
+        # Use actual prediction content instead of generic metadata
+        pred_summaries = [p.description[:80] for p in preds[:3]] if preds else []
+        if pred_summaries:
+            improvements.append(f"Generated {len(preds)} grounded escalation scenarios")
+            for ps in pred_summaries:
+                improvements.append(f"Scenario: {ps}")
+        improvements.append("Refined threat level via strategist critique loop")
     elif phase == 3:
-        improvements.append("Applied Governance validation")
+        # Use actual governance findings instead of system metadata
         if gov.flagged_claims:
-            improvements.append(f"Flagged {len(gov.flagged_claims)} potentially unsupported claims")
-        improvements.append(f"Final meta-confidence verdict set to {meta.final_confidence}")
+            for claim in gov.flagged_claims[:3]:
+                improvements.append(f"Governance flag: {claim}")
+        else:
+            improvements.append("All claims passed governance validation")
+        improvements.append(f"Final confidence: {meta.final_confidence:.0%} — {'Requires review' if meta.needs_review else 'Validated'}")
 
     sess = await get_session(session_id)
     suggestions = await generate_suggestions(brief, sess) if sess else []
@@ -178,8 +193,19 @@ async def node_phase2(state: OrchestratorState):
         return {"preds": state.get("preds", []), "phase": 2}
     await broadcast("phase_update", {"phase": 2, "status": "started"}, session_id)
 
+
+
+    # Feedback Loop: fetch latest brief's predictions to pass for historical context
+    latest_brief = await get_latest_brief()
+    past_predictions = []
+    if latest_brief and "predictions" in latest_brief:
+        past_predictions = latest_brief["predictions"]
+        # Include original generation time so the model knows how old this prediction is
+        for p in past_predictions:
+            p["generated_at"] = latest_brief.get("generated_at", "")
+
     async def process_event(event):
-        preds = await predictor.predict(event)
+        preds = await predictor.predict(event, past_predictions=past_predictions)
         return await strategist.critique(event, preds)
 
     # Run predictor/strategist loops concurrently for all events

@@ -21,8 +21,8 @@ const SignalsPage = () => {
         // Map backend schema to frontend expectations
         const mappedSignals = (data.signals || []).map((s: any) => ({
           id: s.id || Math.random(),
-          title: s.text ? s.text.substring(0, 60) + '...' : 'Signal Detected',
-          content: s.text || 'No description available',
+          title: (s.summary || s.text || 'Signal Detected').substring(0, 60) + '...',
+          content: s.summary || s.text || 'No description available',
           source: (s.source || 'Unknown').toUpperCase(),
           location: s.location_string || 'Global',
           urgency: s.urgency_score > 0.8 ? 'critical' : s.urgency_score > 0.5 ? 'high' : 'moderate',
@@ -118,6 +118,8 @@ const SignalsPage = () => {
               <option value="rss">RSS</option>
               <option value="reddit">Reddit</option>
               <option value="gdelt">GDELT</option>
+              <option value="gnews">GNews</option>
+              <option value="telegram">Telegram</option>
             </select>
           </div>
 

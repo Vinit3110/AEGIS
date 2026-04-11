@@ -30,30 +30,30 @@ const HomePage = () => {
       fetch(`${API_BASE}/signals?limit=4`).then(r => r.json()).catch(() => ({ signals: [], count: 0 })),
       fetch(`${API_BASE}/events`).then(r => r.json()).catch(() => ({ events: [] }))
     ]).then(([signalsData, eventsData]) => {
-        const sigs = (signalsData.signals || []).slice(0, 4).map((s: any) => ({
-          source: (s.source || 'UNKNOWN').toUpperCase(),
-          text: s.text || 'Signal detected',
-          time: s.timestamp ? new Date(s.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'recently',
-          type: s.event_type || 'general',
-          urgency: s.urgency_score || 0.5,
-        }));
-        if (sigs.length > 0) setSignals(sigs);
+      const sigs = (signalsData.signals || []).slice(0, 4).map((s: any) => ({
+        source: (s.source || 'UNKNOWN').toUpperCase(),
+        text: s.text || 'Signal detected',
+        time: s.timestamp ? new Date(s.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'recently',
+        type: s.event_type || 'general',
+        urgency: s.urgency_score || 0.5,
+      }));
+      if (sigs.length > 0) setSignals(sigs);
 
-        let threatScore = 50;
-        let clusterCount = 3;
-        
-        if (eventsData.events && eventsData.events.length > 0) {
-            clusterCount = eventsData.events.length;
-            // Use actual threat_score (or fallback to confidence assuming 0-1)
-            const scores = eventsData.events.map((e: any) => e.threat_score !== undefined ? (e.threat_score <= 1 ? e.threat_score * 100 : e.threat_score) : (e.avg_confidence * 100 || 50));
-            threatScore = Math.max(1, Math.min(99, Math.round(scores.reduce((a: number,b: number)=>a+b, 0) / scores.length)));
-        }
+      let threatScore = 50;
+      let clusterCount = 3;
 
-        setStats({
-          activeSignals: signalsData.count || sigs.length || 214,
-          threatIndex: threatScore,
-          clusters: clusterCount,
-        });
+      if (eventsData.events && eventsData.events.length > 0) {
+        clusterCount = eventsData.events.length;
+        // Use actual threat_score (or fallback to confidence assuming 0-1)
+        const scores = eventsData.events.map((e: any) => e.threat_score !== undefined ? (e.threat_score <= 1 ? e.threat_score * 100 : e.threat_score) : (e.avg_confidence * 100 || 50));
+        threatScore = Math.max(1, Math.min(99, Math.round(scores.reduce((a: number, b: number) => a + b, 0) / scores.length)));
+      }
+
+      setStats({
+        activeSignals: signalsData.count || sigs.length || 214,
+        threatIndex: threatScore,
+        clusters: clusterCount,
+      });
     });
   }, []);
 
@@ -215,13 +215,13 @@ const HomePage = () => {
                     background: active
                       ? 'rgba(139, 92, 246, 0.08)'
                       : done
-                      ? 'rgba(16, 185, 129, 0.04)'
-                      : 'transparent',
+                        ? 'rgba(16, 185, 129, 0.04)'
+                        : 'transparent',
                     borderLeft: active
                       ? '2px solid rgba(139, 92, 246, 0.6)'
                       : done
-                      ? '2px solid rgba(16, 185, 129, 0.4)'
-                      : '2px solid transparent',
+                        ? '2px solid rgba(16, 185, 129, 0.4)'
+                        : '2px solid transparent',
                   }}
                 >
                   {/* Icon */}
@@ -247,8 +247,8 @@ const HomePage = () => {
                         color: active
                           ? 'var(--col-violet-light)'
                           : done
-                          ? 'var(--text-primary)'
-                          : 'var(--text-muted)',
+                            ? 'var(--text-primary)'
+                            : 'var(--text-muted)',
                       }}
                     >
                       {stage.label}
@@ -417,35 +417,6 @@ const HomePage = () => {
           Sustained military activity detected across {stats.clusters} clusters. Cyber intrusion pattern consistent
           with pre-conflict infrastructure probing. Escalation probability rising — T+6h window flagged by Fusion Agent.
         </p>
-      </div>
-
-      {/* ══════════════════════════════════
-          PALETTE REFERENCE
-      ══════════════════════════════════ */}
-      <div className="aegis-card p-5">
-        <p className="text-[0.55rem] font-bold tracking-[0.22em] uppercase mb-3.5" style={{ color: 'var(--text-muted)' }}>Final Palette</p>
-        <div className="flex flex-wrap gap-2">
-          {[
-            { label: 'Emerald — live', color: '#10B981' },
-            { label: 'Violet — AI', color: '#8B5CF6' },
-            { label: 'Gold — emphasis', color: '#F59E0B' },
-            { label: 'Red — critical', color: '#EF4444' },
-            { label: 'Amber — high', color: '#F97316' },
-            { label: 'White — body', color: '#DDE3F0' },
-          ].map((p) => (
-            <span
-              key={p.label}
-              className="text-[0.7rem] font-semibold px-3 py-1.5 rounded-lg"
-              style={{
-                color: p.color,
-                background: `${p.color}14`,
-                border: `1px solid ${p.color}28`,
-              }}
-            >
-              {p.label}
-            </span>
-          ))}
-        </div>
       </div>
 
     </div>

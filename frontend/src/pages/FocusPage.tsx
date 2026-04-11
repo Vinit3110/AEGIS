@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Target, Search, Clock, ArrowRight, Loader2, Database, MapPin, Radio, Signal, AlertTriangle } from 'lucide-react';
+import { Target, Search, Clock, ArrowRight, Loader2, Database, MapPin, Radio, Signal } from 'lucide-react';
 import { API_BASE } from '../config';
 
 const RECENT_QUERIES = [

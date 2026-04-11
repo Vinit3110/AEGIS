@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import List, Dict, Any
 
 from ingestors.fetchers import fetch_rss, fetch_reddit, fetch_gdelt, fetch_gnews
+from ingestors.telegram_monitor import fetch_telegram
 from ingestors.normalization import normalize, deduplicate
 from core.schemas import RawSignal, AnalyzedSignal
 from core.database import store_raw_signal, store_analyzed_signal
@@ -23,17 +24,19 @@ async def run_pipeline() -> List[AnalyzedSignal]:
     loop = asyncio.get_event_loop()
     data = []
     
-    rss_data, reddit_data, gdelt_data, gnews_data = await asyncio.gather(
+    rss_data, reddit_data, gdelt_data, gnews_data, telegram_data = await asyncio.gather(
         fetch_rss(),
         fetch_reddit(),
         fetch_gdelt(),
         fetch_gnews(),
+        fetch_telegram(),
     )
     
     data.extend(rss_data)
     data.extend(reddit_data)
     data.extend(gdelt_data)
     data.extend(gnews_data)
+    data.extend(telegram_data)
     
     print(f"[Pipeline] Fetched {len(data)} items total.")
 
@@ -66,7 +69,7 @@ async def run_pipeline() -> List[AnalyzedSignal]:
         raw_signals.append(RawSignal(
             id=u["id"],
             source=u["source"],
-            tier={"gdelt": 1, "rss": 1, "gnews": 2, "reddit": 3}.get(u["source"], 3),
+            tier={"gdelt": 1, "rss": 1, "gnews": 2, "telegram": 2, "reddit": 3}.get(u["source"], 3),
             timestamp=datetime.utcnow(),
             text=u.get("content", ""),
             url=u["url"],

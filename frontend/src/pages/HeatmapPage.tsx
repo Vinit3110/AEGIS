@@ -20,17 +20,26 @@ const HeatmapOverlay = ({ points, showLayer }: { points: any[], showLayer: boole
     import('leaflet.heat').then(() => {
       if (cancelled) return; // Guard against unmount during pending import
 
-      const heatData = points.map(p => [p.lat, p.lon, p.intensity]);
+      const heatData = points
+        .map(p => {
+          const lat = Number(p.lat);
+          const lng = Number(p.lon);
+          const intensity = Number(p.intensity);
+          if (isNaN(lat) || isNaN(lng)) return null;
+          return [lat, lng, isNaN(intensity) ? 0.5 : intensity];
+        })
+        .filter(Boolean);
 
       heatLayer = (L as any).heatLayer(heatData, {
-        radius: 40,
-        blur: 25,
+        radius: 50,
+        blur: 30,
         maxZoom: 10,
+        minOpacity: 0.4,
         gradient: {
-          0.0: 'transparent',
-          0.4: 'rgba(139, 92, 246, 0.4)',
-          0.7: 'rgba(245, 158, 11, 0.7)',
-          1.0: 'rgba(239, 68, 68, 0.8)'
+          0.0: 'rgba(139, 92, 246, 0.3)',
+          0.3: 'rgba(139, 92, 246, 0.6)',
+          0.6: 'rgba(245, 158, 11, 0.8)',
+          1.0: 'rgba(239, 68, 68, 1.0)'
         }
       });
 

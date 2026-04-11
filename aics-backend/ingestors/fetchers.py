@@ -1,5 +1,5 @@
 """
-AICS Ingestors: Fetchers — RSS, Reddit, GDELT API
+AICS Ingestors: Fetchers — RSS, Reddit, GDELT API, GNews, Telegram
 """
 import feedparser
 import praw

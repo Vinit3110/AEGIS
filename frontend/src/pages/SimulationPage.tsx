@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Layers, ArrowLeft, HeartPulse, Map, GitBranch, ChevronRight, Shield, RefreshCw, Send, Target } from 'lucide-react';
+import { Layers, ArrowLeft, GitBranch, ChevronRight, Shield, RefreshCw, Send, Target } from 'lucide-react';
 import { API_BASE } from '../config';
 
 const SimulationPage = () => {
